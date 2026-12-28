@@ -109,7 +109,7 @@ telco-customer-churn/
 
 ## 📑 Laporan Presentasi (PPT)
 
-File presentasi laporan UAS tersedia di folder [`laporan/ppt-telco-customer-churn-gedeadi.pptx`](laporan/ppt-telco-customer-churn-gedeadi.pptx) (5 slide) untuk memudahkan dosen meninjau ringkasan proyek secara cepat:
+File presentasi laporan UAS tersedia di folder [`laporan/ppt-telco-customer-churn-gedeadi.pptx`](laporan/ppt-telco-customer-churn-gedeadi.pptx) (5 slide) untuk memudahkan meninjau ringkasan proyek secara cepat:
 
 1. **Slide 1 — Judul & Masalah Bisnis**: Identitas mahasiswa, tujuan prediksi *customer churn*, pengguna sistem, target biner (`Churn`), dan alasan pemilihan **Recall** sebagai metrik utama.
 2. **Slide 2 — Dataset & Alur Preprocessing**: Sumber data Kaggle (7.043 × 21), pembersihan data, *One-Hot Encoding* (30 fitur), pembagian *stratified* 80:20 (`random_state=42`), serta penerapan *StandardScaler* dan *SMOTE* hanya pada data latih (*anti-data leakage*).
