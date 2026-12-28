@@ -2,7 +2,7 @@
 
 Proyek ini mengembangkan model *Machine Learning* untuk memprediksi risiko pelanggan telekomunikasi menghentikan langganan (*customer churn*) berdasarkan data demografi, layanan yang digunakan, masa berlangganan (*tenure*), jenis kontrak, metode pembayaran, dan riwayat tagihan.
 
-- **Nama / NIM / Kelas**: Gede Adi Pramana / 2413231001 / IF24A
+- **Nama / Kelas**: Gede Adi Pramana / IF24A
 - **Mata Kuliah**: Pembelajaran Mesin (Semester V) — UHN I Gusti Bagus Sugriwa Denpasar
 - **Jenis Masalah**: Klasifikasi Biner (`Churn`: `Yes=1`, `No=0`)
 - **Metrik Utama**: **Recall** (meminimalkan *False Negative* / pelanggan *churn* yang terlewat)
@@ -55,7 +55,7 @@ telco-customer-churn/
 1. **Clone Repositori**
 
    ```bash
-   git clone https://github.com/gede-adi02/<nama-repo-uas>.git
+   git clone https://github.com/gede-adi02/telco-customer-churn.git
    cd telco-customer-churn
    ```
 
