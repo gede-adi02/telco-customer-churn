@@ -13,6 +13,8 @@ Proyek ini mengembangkan model *Machine Learning* untuk memprediksi risiko pelan
 
 ```text
 telco-customer-churn/
+├── laporan/
+│   └── ppt-telco-customer-churn-gedeadi.pptx  # Slide presentasi laporan UAS (5 slide)
 ├── src/
 │   ├── telco_preprocessing.py       # Pembersihan data, encoding, split 80:20, scaling, SMOTE
 │   └── train.py                     # 5-Fold CV, RandomizedSearchCV, evaluasi & SHAP
@@ -21,7 +23,12 @@ telco-customer-churn/
 │   │   ├── logistic_regression.pkl
 │   │   ├── random_forest_tuned.pkl  # (~53 MB)
 │   │   └── xgboost_tuned.pkl
-│   ├── figures/                     # Grafik Confusion Matrix, ROC-AUC, Feature Importance & SHAP
+│   ├── figures/                     # Grafik hasil evaluasi & interpretabilitas
+│   │   ├── confusion_matrices.png          # Confusion Matrix ketiga model (data uji)
+│   │   ├── roc_curves_comparison.png       # Perbandingan kurva ROC-AUC
+│   │   ├── feature_importance_comparison.png # Perbandingan feature importance (RF vs XGBoost)
+│   │   ├── shap_bar_xgboost_tuned.png      # Rata-rata kontribusi fitur SHAP (bar plot)
+│   │   └── shap_summary_xgboost_tuned.png  # Sebaran dampak fitur SHAP (summary plot)
 │   ├── best_hyperparameters.json    # Log parameter terbaik hasil tuning
 │   ├── cv_baseline_results.csv      # Hasil 5-Fold Stratified Cross-Validation
 │   ├── test_evaluation_summary.csv  # Ringkasan evaluasi pada data uji (1.409 baris)
@@ -97,6 +104,18 @@ telco-customer-churn/
 | **Logistic Regression** *(Terbaik)* | **0.7433** | 0.5388 | **0.6247** | **0.8354** | **0.7630** |
 | Random Forest (Tuned) | 0.6818 | **0.5426** | 0.6043 | 0.8275 | **0.7630** |
 | XGBoost (Tuned) | 0.6765 | 0.5338 | 0.5967 | 0.8285 | 0.7573 |
+
+---
+
+## 📑 Laporan Presentasi (PPT)
+
+File presentasi laporan UAS tersedia di folder [`laporan/ppt-telco-customer-churn-gedeadi.pptx`](laporan/ppt-telco-customer-churn-gedeadi.pptx) (5 slide) untuk memudahkan dosen meninjau ringkasan proyek secara cepat:
+
+1. **Slide 1 — Judul & Masalah Bisnis**: Identitas mahasiswa, tujuan prediksi *customer churn*, pengguna sistem, target biner (`Churn`), dan alasan pemilihan **Recall** sebagai metrik utama.
+2. **Slide 2 — Dataset & Alur Preprocessing**: Sumber data Kaggle (7.043 × 21), pembersihan data, *One-Hot Encoding* (30 fitur), pembagian *stratified* 80:20 (`random_state=42`), serta penerapan *StandardScaler* dan *SMOTE* hanya pada data latih (*anti-data leakage*).
+3. **Slide 3 — Pemodelan, Validasi & Tuning**: Perbandingan 3 algoritma (*Logistic Regression*, *Random Forest*, *XGBoost*), *5-Fold Stratified CV*, serta hyperparameter terbaik hasil `RandomizedSearchCV` (25 iterasi, `refit='recall'`).
+4. **Slide 4 — Evaluasi Data Uji & Contoh Prediksi**: Perbandingan performa pada 1.409 data uji asli (tabel metrik, *Confusion Matrix*, kurva *ROC-AUC*) serta 3 contoh prediksi nyata (*TP*, *FN*, *FP*) dari model terbaik (*Logistic Regression*).
+5. **Slide 5 — Interpretabilitas, Evaluasi Kritis & Kesimpulan**: Ringkasan *SHAP Summary Plot*, akar kesalahan model, keterbatasan teknis & data, kesimpulan pemilihan model, serta rekomendasi prioritas retensi pelanggan.
 
 ---
 
